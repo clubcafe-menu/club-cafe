@@ -1,0 +1,61 @@
+/* Le bouton reste dans l’en-tête et ne couvre jamais les produits. */
+.brand-header .cc-fb-btn {
+  position: absolute; right: 0; top: 50%; transform: translateY(-50%);
+  display: inline-flex; align-items: center; justify-content: center; gap: 7px;
+  min-width: 42px; min-height: 42px; padding: 8px 12px;
+  border: 1px solid #7920393d; border-radius: 30px;
+  background: #fff7ec; color: #792039; cursor: pointer; font-size: 13px; font-weight: 650;
+}
+.cc-fb-btn svg { width: 20px; height: 20px; }
+@media (max-width: 759px) {
+  .brand-header .cc-fb-btn { padding: 8px; }
+  .cc-fb-btn .cc-fb-label { display:none; }
+}
+dialog.cc-fb-dialog{position:fixed;top:auto;right:0;bottom:0;left:0;margin:0 auto;width:min(100%,560px);max-width:100%;max-height:92vh;max-height:92dvh;overflow:auto;box-sizing:border-box;border:0;border-radius:22px 22px 0 0;padding:14px 16px calc(16px + env(safe-area-inset-bottom,0px));background:#fbf3e6;color:#792b40;box-shadow:0 -10px 40px rgba(0,0,0,.3)}
+dialog.cc-fb-dialog:not([open]){display:none}
+dialog.cc-fb-dialog::backdrop{background:rgba(30,18,12,.55)}
+.cc-fb-dialog *{box-sizing:border-box}
+.cc-fb-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
+.cc-fb-head h2{margin:0;font-size:20px;color:#792039}
+.cc-fb-close{width:36px;height:36px;border:0;border-radius:50%;background:#792b4015;color:#792039;font-size:24px;line-height:1;cursor:pointer}
+.cc-fb-dialog .cc-fb-google{margin:0}
+.cc-fb-dialog .cc-fb-google+.cc-fb-body{margin-top:14px}
+.cc-fb-body+.cc-fb-google{margin-top:16px}
+.cc-fb-or{display:flex;align-items:center;gap:10px;margin:0 0 12px;font-size:13px;color:#792b40b0}
+.cc-fb-or::before,.cc-fb-or::after{content:"";flex:1;height:1px;background:#792b4030}
+.cc-fb-form{display:grid;gap:12px}
+.cc-fb-type{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0;padding:0;border:0;min-width:0}
+.cc-fb-type label{cursor:pointer}
+.cc-fb-type input{position:absolute;opacity:0;pointer-events:none}
+.cc-fb-type span{display:block;padding:11px 8px;text-align:center;border:1px solid #be9455;border-radius:12px;font-weight:600;font-size:15px;background:#fff}
+.cc-fb-type input:checked+span{background:#792039;color:#fff6e8;border-color:#792039}
+.cc-fb-type input:focus-visible+span{outline:2px solid #792039;outline-offset:2px}
+.cc-fb-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.cc-fb-field{display:grid;gap:5px;font-size:14px;font-weight:600}
+.cc-fb-field em{font-weight:400;font-style:normal;opacity:.65}
+.cc-fb-field input,.cc-fb-field textarea{width:100%;padding:11px 12px;border:1px solid #be9455;border-radius:12px;background:#fff;color:#3a1a22;font:inherit;font-size:16px;font-weight:400}
+.cc-fb-field textarea{resize:vertical;min-height:100px}
+.cc-fb-row{display:grid;gap:12px}
+.cc-fb-hp{position:absolute!important;left:-9999px!important;width:1px;height:1px;opacity:0}
+.cc-fb-status{margin:0;min-height:0;font-size:14px;color:#792b40}
+.cc-fb-status.is-bad{color:#b3261e}
+.cc-fb-send{width:100%;padding:13px;border:0;border-radius:14px;background:#792039;color:#fff6e8;font:inherit;font-size:16px;font-weight:700;cursor:pointer}
+.cc-fb-send:disabled{opacity:.6}
+.cc-fb-rgpd{margin:0;font-size:12px;text-align:center;color:#792b40a0}
+.cc-fb-thanks{text-align:center;display:grid;gap:8px;padding:10px 0}
+.cc-fb-thanks[hidden],.cc-fb-form[hidden],.cc-fb-or[hidden]{display:none}
+.cc-fb-thanks strong{font-size:22px;color:#792039}
+.cc-fb-thanks p{margin:0}
+
+/* pas de barre de défilement visible */
+dialog.cc-fb-dialog{scrollbar-width:none;-ms-overflow-style:none}
+dialog.cc-fb-dialog::-webkit-scrollbar{display:none}
+.cc-fb-or{display:none}
+.cc-fb-review{display:flex;align-items:center;justify-content:center;gap:12px;margin-top:16px;padding:12px 16px;border:1.5px solid #be9455;border-radius:14px;background:#fff;color:#792039;text-decoration:none;-webkit-tap-highlight-color:transparent}
+.cc-fb-review:active{background:#fbf3e6}
+.cc-fb-review svg{width:26px;height:26px;flex:none}
+.cc-fb-review-txt{display:grid;gap:2px;text-align:left}
+.cc-fb-review-txt strong{font-size:15px;line-height:1.2}
+.cc-fb-review-txt span{font-size:13px;letter-spacing:2px;color:#e0a526;line-height:1}
+.cc-fb-rgpd{margin:12px 0 0;font-size:12px;text-align:center;color:#792b40a0}
+

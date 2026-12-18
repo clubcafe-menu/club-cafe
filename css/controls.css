@@ -1,0 +1,610 @@
+@layer base {
+/* Favoris : chaque catégorie s'affiche en rangée horizontale (défilement latéral) */
+#ccFavoritePanel .products {
+  display: flex !important;
+  flex-direction: row;
+  flex-wrap: nowrap;
+  gap: 16px;
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding: 80px 16px 28px;
+  margin: 0 -16px;
+  scroll-snap-type: x proximity;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+}
+
+#ccFavoritePanel .products::-webkit-scrollbar {
+  display: none;
+}
+
+#ccFavoritePanel .products > .product {
+  flex: 0 0 auto;
+  width: 190px;
+  scroll-snap-align: start;
+}
+
+#ccFavoritePanel .cc-result-group > h3 {
+  margin-bottom: -56px;
+  position: relative;
+  z-index: 3;
+}
+}
+
+/* Suggestions gourmandes : même style que la bande « À découvrir » (photo + nom dans une pastille) */
+.cc-extra:has(.cc-pairs) {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+}
+.cc-extra:has(.cc-pairs) h3 {
+  margin: 0 0 8px;
+  font-size: 18px;
+}
+.cc-pairs {
+  gap: 10px;
+  padding: 4px 2px 12px;
+  scroll-snap-type: x proximity;
+}
+.cc-pairs button {
+  position: relative;
+  display: block;
+  flex: 0 0 118px;
+  height: 91px;
+  padding: 0;
+  border: 0;
+  border-radius: 16px;
+  background: #ead5bf;
+  overflow: hidden;
+  box-shadow: 0 4px 9px #79203920;
+  scroll-snap-align: start;
+  transition: transform 0.18s ease;
+  cursor: pointer;
+}
+.cc-pairs button img {
+  position: absolute;
+  inset: 0 0 auto;
+  width: 100%;
+  height: 72%;
+  margin: 0;
+  object-fit: cover;
+  border-radius: 16px 16px 0 0;
+}
+.cc-pairs button span {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  min-height: 29px;
+  display: grid;
+  place-items: center;
+  padding: 5px 4px;
+  background: #f9e9d8;
+  border-radius: 13px;
+  color: #651a31;
+  font-size: 12px;
+  font-weight: 800;
+  line-height: 1.1;
+  text-align: center;
+}
+.cc-pairs button:active {
+  transform: scale(0.97);
+}
+
+/* Résultats groupés (favoris, recherche, filtres) : la photo ronde dépasse au-dessus de la carte.
+   On laisse la place sous le titre du groupe pour que le titre ne passe plus sur la photo. */
+#ccFavoritePanel .cc-result-group > h3 {
+  margin-bottom: 0;
+}
+.cc-result-group > .products:not(.offers-grid) {
+  padding-top: 72px;
+}
+
+/* Favoris : sur téléphone, les cartes d'une rangée sortaient de l'écran et élargissaient toute la page,
+   car « .products:not(.offers-grid) { overflow: visible !important } » (dans @layer base) l'emportait.
+   Une règle !important hors couche perd contre une règle !important en couche : on la place donc dans la même couche, avec un sélecteur plus précis. */
+@layer base {
+  #ccFavoritePanel .cc-result-group > .products {
+    max-width: 100%;
+    box-sizing: border-box;
+    overflow-x: auto !important;
+    overflow-y: hidden !important;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x proximity;
+  }
+  #ccFavoritePanel .cc-result-group > .products > .product {
+    flex: 0 0 auto;
+  }
+}
+
+/* Favoris, rangée des offres : pas de photo qui dépasse, donc pas besoin du grand espace sous le titre */
+#ccFavoritePanel .cc-result-group > .products.offers-grid {
+  padding-top: 14px;
+}
+
+
+/* Bouton retour : réponse immédiate au toucher, zone tactile confortable */
+.detailactions .outline,
+.club-page-back,
+.nav button {
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+.detailactions .outline {
+  min-width: 44px;
+  min-height: 44px;
+  position: relative;
+  z-index: 3;
+}
+
+/* Infos : bouton « avis Google » */
+.club-info a.cc-gbtn {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 70px;
+  padding: 6px 14px 6px 18px;
+  border: 2px solid #7a1230;
+  border-radius: 999px;
+  background: linear-gradient(180deg, #fff6ea, #fbe9d6);
+  box-shadow: 0 4px 10px #7920391f, inset 0 1px 0 #ffffffb3;
+  color: #6d1228;
+  text-decoration: none;
+  overflow: hidden;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  transition: transform 0.18s ease, box-shadow 0.18s ease;
+}
+.club-info a.cc-gbtn:active {
+  transform: scale(0.98);
+  box-shadow: 0 2px 5px #7920391f, inset 0 1px 0 #ffffffb3;
+}
+.cc-gbtn-logo {
+  flex: 0 0 auto;
+  width: 84px;
+  height: auto;
+  position: relative;
+}
+.cc-gbtn-sep {
+  flex: 0 0 auto;
+  width: 2px;
+  align-self: stretch;
+  margin: 6px 2px;
+  border-radius: 2px;
+  background: linear-gradient(180deg, transparent, #7a1230 20%, #7a1230 80%, transparent);
+}
+.cc-gbtn-g {
+  flex: 0 0 auto;
+  width: 36px;
+  height: 36px;
+}
+.cc-gbtn-txt {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: grid;
+  line-height: 1.05;
+}
+.cc-gbtn-txt small {
+  font-size: 11px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+.cc-gbtn-txt strong {
+  font-size: 25px;
+  font-weight: 800;
+  letter-spacing: -0.5px;
+}
+.cc-gbtn-stars {
+  font-size: 14px;
+  letter-spacing: 2px;
+  color: #f9ab1a;
+  line-height: 1;
+  margin-top: 2px;
+}
+.cc-gbtn-chev {
+  flex: 0 0 auto;
+  width: 22px;
+  height: 22px;
+  fill: none;
+  stroke: #6d1228;
+  stroke-width: 2.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+@media (max-width: 360px) {
+  .cc-gbtn-logo {
+    width: 68px;
+  }
+  .cc-gbtn-g {
+    width: 30px;
+    height: 30px;
+  }
+  .cc-gbtn-txt strong {
+    font-size: 21px;
+  }
+  .cc-gbtn-txt small {
+    font-size: 10px;
+  }
+}
+
+/* Infos : horaires */
+.club-info .club-hours {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 6px;
+}
+.club-info .club-hours li {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+  font-size: 13px;
+  color: #65444b;
+}
+.club-info .club-hours b {
+  color: #792039;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+/* Infos : lien Google Maps */
+.club-info a.club-maplink {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 10px;
+  padding: 9px 14px;
+  min-height: 40px;
+  box-sizing: border-box;
+  border: 1px solid #792039;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 700;
+  text-decoration: none;
+  color: #792039;
+  touch-action: manipulation;
+}
+.club-info a.club-maplink:active {
+  background: #792039;
+  color: #f3e4d0;
+}
+
+/* Infos : bouton Instagram (même gabarit que le bouton Google) */
+.club-info a.cc-igbtn {
+  min-height: 70px;
+  padding-left: 14px;
+}
+.cc-igbtn-ico {
+  flex: 0 0 auto;
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  border-radius: 14px;
+  background: radial-gradient(circle at 30% 107%, #fdf497 0%, #fdf497 5%, #fd5949 45%, #d6249f 60%, #285aeb 90%);
+  box-shadow: 0 2px 5px #d6249f2e;
+}
+.cc-igbtn-ico svg {
+  width: 26px;
+  height: 26px;
+  fill: none;
+  stroke: #fff;
+  stroke-width: 2;
+}
+.cc-igbtn .cc-gbtn-txt small {
+  font-size: 11px;
+}
+.cc-igbtn .cc-gbtn-txt strong {
+  font-size: 22px;
+  letter-spacing: -0.3px;
+  margin-top: 2px;
+}
+@media (max-width: 360px) {
+  .cc-igbtn-ico {
+    width: 40px;
+    height: 40px;
+  }
+  .cc-igbtn .cc-gbtn-txt strong {
+    font-size: 18px;
+  }
+}
+
+/* Barre de filtre : icône toujours collée à gauche de la barre, marges minimes (6 px) de chaque côté de l'écran,
+   flèche décalée du bord, et pas d'anneau de focus qui déborde sur les catégories au-dessus. */
+.home .cc-sticky-controls .cc-tools {
+  position: relative;
+  box-sizing: border-box;
+  justify-content: flex-start;
+  gap: 6px;
+  padding-inline: 6px;
+  /* espaces égaux (12 px) : catégories → barre « Tous » → bouton Allergènes ; la rangée des catégories ne bouge pas */
+  margin-top: 6px;
+  margin-bottom: 1px;
+}
+.home .cc-sticky-controls .cc-tools::before {
+  position: static;
+  margin: 0;
+}
+.home .cc-sticky-controls .cc-tools select {
+  flex: 1 1 auto;
+  width: auto;
+  min-width: 0;
+  -webkit-appearance: none;
+  appearance: none;
+  padding-right: 42px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23792039' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 18px center;
+  background-size: 14px;
+}
+.home .cc-sticky-controls .cc-tools select:focus-visible {
+  outline: 2px solid #792039;
+  outline-offset: -4px;
+}
+/* le compteur reste lu par les lecteurs d'écran (aria-live) mais n'est plus affiché */
+.cc-filter-count {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Sous-catégories (Desserts, Salé) */
+.subcategories {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  width: 100%;
+  box-sizing: border-box;
+  padding: 5px;
+  margin: 14px 0 18px;
+  background: #f8eddf;
+  border: 1px solid #c69a55;
+  border-radius: 50px;
+  box-shadow: 0 4px 10px rgba(110, 30, 50, 0.07);
+  overflow-x: auto;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+}
+.subcategories[hidden] { display: none; }
+.subcategories::-webkit-scrollbar { display: none; }
+.sub-tab {
+  flex: 1 0 auto;
+  padding: 10px 12px;
+  background: transparent;
+  border: none;
+  border-radius: 50px;
+  color: #781c39;
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 700;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color 0.25s ease, color 0.25s ease, box-shadow 0.25s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+.sub-tab.active {
+  background: linear-gradient(135deg, #8b173b, #70152f);
+  color: #fff4e5;
+  box-shadow: 0 2px 6px rgba(112, 21, 47, 0.15);
+}
+@media (hover: hover) {
+  .sub-tab:not(.active):hover { background: rgba(120, 28, 57, 0.06); }
+}
+.sub-tab:focus-visible { outline: 2px solid #792039; outline-offset: -2px; }
+.sub-tab.active:focus-visible { outline-color: #fff4e5; }
+@media (max-width: 480px) {
+  .subcategories { gap: 2px; padding: 4px; }
+  .sub-tab { padding: 9px 10px; font-size: 11px; }
+}
+
+/* Barre collante : la rangée des catégories reste TOUJOURS visible ; seule la barre de filtre
+   (Tous / Chaud…) glisse sous les catégories quand on descend et revient quand on remonte.
+   Le conteneur est transparent et ne capte pas les clics : seul ce qui est affiché les reçoit. */
+.home .cc-sticky-controls {
+  background: transparent;
+  padding: 0;
+  pointer-events: none;
+}
+.home .cc-sticky-controls > * { pointer-events: auto; }
+.home .cc-sticky-controls #chips {
+  position: relative;
+  z-index: 2;
+  background: #f3e4d0;
+  padding-block: 3px;
+}
+.home .cc-sticky-controls .cc-tools {
+  position: relative;
+  z-index: 1;
+  background: #f3e4d0;
+  margin-top: 0;
+  padding-top: 6px;
+  padding-bottom: 4px;
+  margin-bottom: 0;
+  transition: transform 0.28s ease, opacity 0.2s ease;
+  will-change: transform;
+}
+.home .cc-sticky-controls.cc-bar-hidden .cc-tools {
+  transform: translateY(calc(-100% - 6px));
+  opacity: 0;
+  pointer-events: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .home .cc-sticky-controls .cc-tools { transition: none; }
+}
+
+/* Produit épuisé (colonne « soldout » du Sheet) : estompé grisé + pastille « Épuisé », reste à sa place */
+.product.soldout,.featured-items button.soldout,.cc-pairs button.soldout{position:relative}
+.product.soldout > *:not(.soldout-badge){opacity:.7;filter:grayscale(.85)}
+.featured-items button.soldout img,.cc-pairs button.soldout img{opacity:.7;filter:grayscale(.85)}
+.soldout-badge{position:absolute;top:14px;left:14px;z-index:3;padding:5px 12px;border-radius:999px;background:#fff;color:#8a1c1c;border:1.5px solid #8a1c1c;font-size:13px;font-weight:800;letter-spacing:.03em;line-height:1.2;pointer-events:none;box-shadow:0 2px 6px rgba(0,0,0,.25);opacity:1;filter:none}
+.featured-items button .soldout-badge,.cc-pairs button .soldout-badge{top:8px;left:8px;padding:3px 8px;font-size:11px}
+/* pastille « Épuisé » dans les bandes : neutralise le style d'étiquette des <span> du bouton */
+html body .featured-items button .soldout-badge,
+html body .cc-pairs button .soldout-badge{position:absolute;top:7px;left:7px;right:auto;bottom:auto;width:auto;height:auto;min-height:0;display:block;padding:3px 8px;border-radius:999px;background:#fff;color:#8a1c1c;border:1.5px solid #8a1c1c;font-size:11px;font-weight:800;line-height:1.2;text-align:left;box-shadow:0 2px 6px rgba(0,0,0,.25)}
+
+/* Suggestions gourmandes : même design que « À découvrir » (grande photo + étiquette en bas) */
+.cc-pairs button{flex:0 0 128px;height:118px}
+.cc-pairs button img{height:calc(100% - 28px);object-position:center 30%}
+html body .cc-pairs button > span:not(.soldout-badge){border-radius:0 0 16px 16px}
+
+/* ===== Rythme vertical unique (échelle 8 / 16 / 24 / 32) =====
+   8  : éléments liés (recherche, bandeau, catégories, sous-catégories, filtre)
+   16 : de la zone de navigation au contenu
+   24 : entre sections ; 6 : surtitre → titre ; 12 : titre → liste ; 32 : avant La Boutique */
+@layer base {
+html body .home.home.home .search { margin-top: 8px !important; margin-bottom: 0 !important; }
+html body .home.home.home .extras-ticker { margin-top: 8px !important; margin-bottom: 0 !important; }
+html body .home.home.home .cc-sticky-controls { margin-top: 8px !important; margin-bottom: 0 !important; }
+html body .home.home.home .cc-sticky-controls #chips { padding-bottom: 0 !important; }
+/* sous-catégories : enveloppe pleine largeur et opaque, donc rien ne transparaît une fois collée */
+html body .home.home.home .cc-sub-wrap {
+  position: relative;
+  z-index: 2;
+  margin-block: 0 !important;
+  padding: 8px var(--cc-strip-gutter, 0px) 0 !important;
+  box-sizing: border-box;
+  background: #f3e4d0;
+}
+html body .home.home.home .cc-sub-wrap[hidden] { display: none !important; }
+html body .home.home.home .cc-sub-wrap #ccSubcats { margin-block: 0 !important; }
+html body .home.home.home .cc-sticky-controls .cc-tools { margin-block: 0 !important; padding: 8px 0 0 !important; }
+html body .home.home.home .featured-collection { margin-top: 16px !important; margin-bottom: 0 !important; }
+html body .home.home.home .featured-collection + .eyebrow,
+html body .home.home.home .eyebrow { margin-top: 24px !important; margin-bottom: 0 !important; }
+html body .home.home.home #listTitle { margin-top: 6px !important; margin-bottom: 0 !important; }
+html body .home.home.home .headingNote { margin-top: 6px !important; margin-bottom: 0 !important; }
+html body .home.home.home #ccAlNote { margin-top: 12px !important; margin-bottom: 0 !important; }
+html body .home.home.home #products { margin-top: 12px !important; }
+html body .home.home.home .cc-alf-unknown { margin-top: 16px !important; margin-bottom: 0 !important; }
+html body .home.home.home #ccBoutique { margin-top: 32px !important; }
+}
+
+/* Barre du bas : icônes plus grandes et barre un peu plus haute (lisibilité, surtout « Allergènes ») */
+html body .home.home .nav { height: 66px; min-height: 66px; }
+html body .home.home .nav button { height: 58px; min-height: 58px; grid-template-rows: 32px 14px; }
+html body .home.home .nav button svg { width: 26px; height: 26px; }
+html body .home.home .nav button.active::before { top: 3px; width: 54px; height: 32px; }
+html body .nav .cc-nav-badge { top: 1px; left: calc(50% + 11px); }
+
+/* Pastille « extra » sur les cartes produits (remplace l'ancien libellé « À découvrir ») */
+@layer base {
+.product:not(.offer-card) .product-label,
+.home > #products:not(.offers-grid):not(.cc-grouped) .product .product-label {
+  background: #fff3e2 !important;
+  color: #6a1530 !important;
+  backdrop-filter: none !important;
+  padding: 5px 12px !important;
+  font-size: clamp(12px, calc(var(--cw, 300px) * 0.042), 14px) !important;
+  font-weight: 850 !important;
+  letter-spacing: 0.3px;
+  line-height: 1.25 !important;
+  border-radius: 999px !important;
+  border: 1px solid rgba(106, 21, 48, 0.25);
+  box-shadow: 0 2px 8px rgba(40, 5, 18, 0.35);
+}
+}
+
+/* Guide d'installation iPhone (le bouton « Installer » ouvre ces étapes : iOS n'autorise pas l'installation automatique) */
+.cc-install-guide {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding: 16px 12px calc(16px + env(safe-area-inset-bottom, 0px));
+  background: rgba(40, 10, 20, 0.5);
+}
+.cc-install-guide[hidden] { display: none; }
+.cc-install-guide-card {
+  width: min(100%, 460px);
+  padding: 20px 18px 18px;
+  border-radius: 22px;
+  background: #fff8ee;
+  color: #792039;
+  box-shadow: 0 14px 40px rgba(40, 10, 20, 0.35);
+}
+.cc-install-guide-card strong { display: block; font-size: 19px; margin-bottom: 10px; }
+.cc-install-guide-card ol { margin: 0 0 16px; padding-left: 22px; font-size: 15px; line-height: 1.5; color: #4a2a33; }
+.cc-install-guide-card li + li { margin-top: 8px; }
+.cc-install-guide-card .cc-install-share { vertical-align: -2px; color: #792039; }
+.cc-install-guide-card .cc-install-btn { width: 100%; min-height: 46px; font-size: 15px; }
+
+/* Carrousel : l'échelle et l'opacité sont pilotées image par image par le JS pendant le glissement.
+   Une transition CSS par-dessus relançait une animation de 250 ms à chaque image (tremblement sur iPhone). */
+.home > #products:not(.offers-grid):not(.cc-grouped) .product,
+.home > #products.offers-grid:not(.cc-grouped) .offer-card {
+  transition: box-shadow 0.24s ease, transform 0.23s ease;
+}
+
+/* Carrousel : le point d'accrochage reste fixe, seul son contenu est animé. */
+.home > #products:not(.cc-grouped) > .cc-carousel-slot {
+  display: flex;
+  flex: 0 0 var(--cw);
+  width: var(--cw);
+  min-width: 0;
+  scroll-snap-align: center;
+  scroll-snap-stop: normal;
+  overflow: visible;
+}
+.home > #products:not(.cc-grouped) > .cc-carousel-slot > .product {
+  flex: 0 0 100%;
+  width: 100%;
+  scroll-snap-align: none;
+}
+/* Un glissement tactile ne doit pas déclencher un second mouvement :active. */
+@media (hover: none) and (pointer: coarse) {
+  @layer base {
+    .home > #products:not(.cc-grouped) > .cc-carousel-slot > .product:active {
+      transform: none !important;
+    }
+    .home > #products:not(.offers-grid):not(.cc-grouped) > .cc-carousel-slot > .product:active > img {
+      transform: translateX(-50%) translateY(-3px) !important;
+    }
+  }
+}
+
+/* Ouverture douce des fenêtres (filtre allergènes, avis, photo, boutique) : fondu + léger glissement.
+   Les propriétés « translate » / « scale » sont indépendantes de « transform », donc le positionnement existant n'est pas touché. */
+@media (prefers-reduced-motion: no-preference) {
+  dialog.cc-alf-dialog[open],
+  dialog.cc-fb-dialog[open] {
+    animation: cc-sheet-in 0.3s cubic-bezier(0.22, 0.8, 0.22, 1) backwards;
+  }
+  dialog.cc-photo-dialog[open],
+  dialog.cc-shop-dialog[open] {
+    animation: cc-pop-in 0.26s cubic-bezier(0.22, 0.8, 0.22, 1) backwards;
+  }
+  dialog[open]::backdrop {
+    animation: cc-backdrop-in 0.26s ease-out backwards;
+  }
+}
+@keyframes cc-sheet-in {
+  from {
+    opacity: 0;
+    translate: 0 40px;
+  }
+}
+@keyframes cc-pop-in {
+  from {
+    opacity: 0;
+    scale: 0.96;
+  }
+}
+@keyframes cc-backdrop-in {
+  from {
+    opacity: 0;
+  }
+}
